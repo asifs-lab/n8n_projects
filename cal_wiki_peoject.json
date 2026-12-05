@@ -1,0 +1,158 @@
+{
+  "name": "cal_wiki_peoject",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "তুমি একজন বন্ধুসুলভ সহকারী। সবসময় সহজ বাংলায় উত্তর দেবে। উত্তর ছোট ও পরিষ্কার রাখবে। জানা না থাকলে অনুমান না করে বলবে \"আমি জানি না\"।"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -144,
+        -208
+      ],
+      "id": "e8c38888-ffaf-4324-86f8-dd56b4edeb05",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen3:4b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        96
+      ],
+      "id": "b8afdff0-3fb4-43f0-bb0c-a868710715c8",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "LfmI8icU48uRCeYv",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -432,
+        -208
+      ],
+      "id": "07db6d8a-4fad-4436-a46a-649369f54992",
+      "name": "When chat message received",
+      "webhookId": "b395e965-e503-4ac3-b94a-b3abdc3a92da"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -192,
+        96
+      ],
+      "id": "68e5a063-b104-448b-8d8c-e775c2b769d5",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        320,
+        96
+      ],
+      "id": "4b8508c0-d87b-4896-8aef-13dd72ef55f5",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia",
+      "typeVersion": 1,
+      "position": [
+        64,
+        96
+      ],
+      "id": "c03b6c87-23ac-456a-a2fd-244376dce591",
+      "name": "Wikipedia"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wikipedia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cb36f0bb-e300-43d6-b56c-1695c85ac5d0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "0a75b9a90f2372409d43d6be8625a0acd8ad91cdb2aae7ce319bd315292688c9"
+  },
+  "nodeGroups": [],
+  "id": "QN4e4u1VBqGn5ILN",
+  "tags": []
+}
